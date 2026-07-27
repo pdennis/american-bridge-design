@@ -1,0 +1,72 @@
+/* ============================================================
+   AMERICAN BRIDGE — DESIGN TOKENS
+   Extracted from americanbridgepac.org + research-books.com
+   Drop this file in and reference the CSS variables below.
+   ============================================================ */
+
+/* Fonts: PT Serif (headlines) + Josefin Sans (body/UI) */
+@import url("https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,400;0,700;1,400&family=PT+Serif:wght@700&display=swap");
+
+:root {
+  /* ---- Color: Navy (authority / structure) ---- */
+  --navy-900: #030427; /* near-black navy — deepest backgrounds */
+  --navy-800: #0b1640; /* PRIMARY deep navy — gradient start, dark text */
+  --navy-600: #1e4d7f; /* mid navy — links, gradient end, h3 text */
+
+  /* ---- Color: Accents ---- */
+  --steel-500: #509ab6; /* steel-blue — interactive / hover / borders / list markers */
+  --coral-500: #e06656; /* coral-terracotta — energy accent: h2 bg, underlines, quotes */
+  --cyan-300:  #82e2f7; /* light cyan — rare highlight only */
+
+  /* ---- Color: Surfaces & neutrals ---- */
+  --cream-100:     #fff0e1; /* PAGE BACKGROUND — warm editorial "paper", not white */
+  --paper-50:      #fff7f0; /* warm near-white — text on dark surfaces */
+  --white:         #ffffff; /* card surfaces */
+  --tan-200:       #e8dcd0; /* subtle warm divider */
+  --blue-gray-300: #b8c3c9; /* subtle cool border */
+  --gray-600:      #58595b; /* body text */
+
+  /* ---- Semantic aliases ---- */
+  --bg:            var(--cream-100);
+  --surface:       var(--white);
+  --text:          var(--gray-600);
+  --text-on-dark:  var(--paper-50);
+  --link:          var(--navy-600);
+  --link-hover:    var(--steel-500);
+  --brand:         var(--navy-800);
+  --brand-accent:  var(--coral-500);
+
+  /* ---- Typography ---- */
+  --font-serif: "PT Serif", Georgia, serif;              /* headlines */
+  --font-sans:  "Josefin Sans", system-ui, -apple-system,
+                "Segoe UI", Roboto, Helvetica, Arial, sans-serif; /* body / UI */
+  --body-size: 16px;
+  --body-leading: 1.6;
+  --h1-size: 2rem;
+  --h2-size: 1.3rem;
+  --h3-size: 1.25rem;
+  --h4-size: 1.1rem;
+  --h5-size: 1rem;
+  --tracking-wide: 0.05em;   /* h1 uppercase */
+  --tracking-mid:  0.03em;   /* h3 uppercase */
+
+  /* ---- Shape ---- */
+  --radius-sm: 5px;
+  --radius-md: 6px;
+
+  /* ---- Elevation (tinted, never neutral gray) ---- */
+  --shadow-card:        0 2px 6px  rgba(11, 22, 64, 0.10);   /* navy-tinted */
+  --shadow-card-hover:  0 6px 16px rgba(80, 154, 182, 0.35); /* steel-tinted */
+  --shadow-banner:      0 4px 12px rgba(11, 22, 64, 0.15);   /* navy heading banner */
+  --shadow-coral:       0 2px 8px  rgba(224, 102, 86, 0.15); /* coral heading */
+
+  /* ---- Signature gradient (navy banner headings) ---- */
+  --gradient-navy: linear-gradient(135deg, var(--navy-800) 0%, var(--navy-600) 100%);
+
+  /* ---- Motion (serious base, playful micro-interactions) ---- */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --t-fast: 0.2s;
+  --t-med:  0.3s;
+  --t-shimmer: 0.6s;
+  --hover-lift: translateY(-2px);
+}

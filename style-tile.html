@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>American Bridge — Style Tile</title>
+<link rel="stylesheet" href="tokens.css" />
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: var(--body-size);
+    line-height: var(--body-leading);
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 40px 5% 80px; }
+  .section { margin: 48px 0; }
+  .eyebrow {
+    font-family: var(--font-sans); font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.12em; font-size: 0.75rem; color: var(--steel-500); margin: 0 0 8px;
+  }
+
+  /* ---- Headings (the signature treatments) ---- */
+  h1.demo {
+    font-family: var(--font-serif); font-weight: 700; font-size: var(--h1-size);
+    text-transform: uppercase; letter-spacing: var(--tracking-wide); text-align: center;
+    color: var(--text-on-dark); background: var(--gradient-navy);
+    padding: 16px 24px; margin: 0 0 24px; border-radius: var(--radius-md);
+    box-shadow: var(--shadow-banner);
+  }
+  h2.demo {
+    font-family: var(--font-serif); font-weight: 700; font-size: var(--h2-size);
+    color: var(--text-on-dark); background: var(--coral-500);
+    padding: 8px 16px; margin: 24px 0 14px; border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-coral); display: inline-block;
+  }
+  h3.demo {
+    font-family: var(--font-serif); font-weight: 700; font-size: var(--h3-size);
+    text-transform: uppercase; letter-spacing: var(--tracking-mid);
+    color: var(--navy-600); padding: 8px 0; margin: 24px 0 12px;
+    border-bottom: 2px solid var(--coral-500);
+  }
+  h4.demo {
+    font-family: var(--font-sans); font-weight: 700; font-size: var(--h4-size);
+    color: var(--gray-600); padding-bottom: 6px; margin: 20px 0 10px;
+    border-bottom: 1px solid var(--blue-gray-300);
+  }
+  a.demo { color: var(--link); font-weight: 600; text-decoration: none;
+    border-bottom: 1px solid transparent; transition: border-color var(--t-fast) ease, color var(--t-fast) ease; }
+  a.demo:hover { color: var(--link-hover); border-bottom-color: var(--link-hover); }
+
+  /* ---- Swatches ---- */
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+  .swatch { border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-card); background: var(--white); }
+  .swatch .chip { height: 72px; }
+  .swatch .meta { padding: 8px 10px; font-size: 0.8rem; }
+  .swatch .meta strong { display: block; color: var(--navy-800); }
+  .swatch .meta code { color: var(--gray-600); }
+
+  /* ---- Cards (with hover lift + shimmer sweep) ---- */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+  .card {
+    position: relative; overflow: hidden; background: var(--white);
+    border: 2px solid var(--steel-500); border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card); padding: 18px;
+    transition: transform var(--t-med) ease, box-shadow var(--t-med) ease;
+  }
+  .card::before {
+    content: ""; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(80,154,182,.4), rgba(255,255,255,.6), rgba(80,154,182,.4), transparent);
+    transform: skewX(-20deg); transition: left var(--t-shimmer) ease; pointer-events: none;
+  }
+  .card:hover { transform: var(--hover-lift); box-shadow: var(--shadow-card-hover); }
+  .card:hover::before { left: 150%; }
+  .card h4 { margin-top: 0; }
+  .card a { position: relative; z-index: 2; color: var(--navy-800); font-weight: 700; text-decoration: none; }
+
+  /* ---- Buttons ---- */
+  .btn {
+    display: inline-block; font-family: var(--font-sans); font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.04em; text-decoration: none;
+    padding: 12px 24px; border-radius: var(--radius-md); border: 2px solid transparent;
+    cursor: pointer; font-size: 0.9rem;
+    transition: transform var(--t-fast) var(--ease), filter var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+  }
+  .btn-primary { background: var(--navy-800); color: var(--paper-50); box-shadow: var(--shadow-banner); }
+  .btn-accent  { background: var(--coral-500); color: var(--paper-50); box-shadow: var(--shadow-coral); }
+  .btn-ghost   { background: transparent; color: var(--navy-600); border-color: var(--steel-500); }
+  .btn:hover   { filter: brightness(110%); transform: scale(1.02) skew(-0.3deg) translateY(-2px); }
+  .btn:active  { transform: scale(0.99); }
+
+  blockquote.demo {
+    border: 2px solid var(--coral-500); border-left-width: 6px;
+    background: var(--white); border-radius: var(--radius-sm);
+    padding: 14px 18px; margin: 16px 0; color: var(--navy-800); font-style: italic;
+  }
+  ul.demo { padding-left: 22px; }
+  ul.demo li::marker { color: var(--steel-500); }
+  .type-sans { font-family: var(--font-sans); }
+  .type-serif { font-family: var(--font-serif); font-weight: 700; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  @media (max-width: 720px) { .grid2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1 class="demo">American Bridge Design System</h1>
+  <p style="text-align:center; max-width:640px; margin:0 auto 8px;">
+    Warm editorial paper, navy authority, coral urgency, steel-blue interaction.
+    Every element below is the house style — screenshot this page to hand Claude a
+    visual reference, or read <code>DESIGN.md</code> / import <code>tokens.css</code>.
+  </p>
+
+  <!-- COLOR -->
+  <div class="section">
+    <p class="eyebrow">Color</p>
+    <div class="swatches">
+      <div class="swatch"><div class="chip" style="background:#030427"></div><div class="meta"><strong>Navy 900</strong><code>#030427</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#0b1640"></div><div class="meta"><strong>Navy 800 · primary</strong><code>#0b1640</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#1e4d7f"></div><div class="meta"><strong>Navy 600</strong><code>#1e4d7f</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#509ab6"></div><div class="meta"><strong>Steel 500 · action</strong><code>#509ab6</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#e06656"></div><div class="meta"><strong>Coral 500 · accent</strong><code>#e06656</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#fff0e1"></div><div class="meta"><strong>Cream 100 · page</strong><code>#fff0e1</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#fff7f0; border-bottom:1px solid #eee"></div><div class="meta"><strong>Paper 50</strong><code>#fff7f0</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#58595b"></div><div class="meta"><strong>Gray 600 · text</strong><code>#58595b</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#b8c3c9"></div><div class="meta"><strong>Blue-gray 300</strong><code>#b8c3c9</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#82e2f7"></div><div class="meta"><strong>Cyan 300</strong><code>#82e2f7</code></div></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <!-- TYPE -->
+    <div class="section">
+      <p class="eyebrow">Typography</p>
+      <p class="type-serif" style="font-size:2rem; color:var(--navy-800); margin:0;">PT Serif Bold</p>
+      <p style="margin:0 0 16px; color:var(--gray-600);">Headlines — editorial authority</p>
+      <p class="type-sans" style="font-size:1.6rem; font-weight:700; color:var(--navy-800); margin:0;">Josefin Sans</p>
+      <p style="margin:0 0 16px; color:var(--gray-600);">Body &amp; UI — geometric, tall, elegant · 400 / 700 / 400 italic</p>
+      <p style="font-size:0.95rem;">Body copy sits at 16px with 1.6 line-height in Gray 600. Inline
+        <a href="#" class="demo">links are navy and grow a steel underline on hover</a>. The pairing
+        of a bold slab-ish serif with a geometric sans is the typographic signature.</p>
+    </div>
+
+    <!-- HEADING TREATMENTS -->
+    <div class="section">
+      <p class="eyebrow">Heading treatments</p>
+      <h2 class="demo">H2 — Coral pill</h2>
+      <h3 class="demo">H3 — Coral-underlined</h3>
+      <h4 class="demo">H4 — Blue-gray rule</h4>
+      <ul class="demo">
+        <li>Steel-blue list markers</li>
+        <li>Comfortable 1.6 rhythm</li>
+      </ul>
+      <blockquote class="demo">Coral-bordered pull quote for emphasis.</blockquote>
+    </div>
+  </div>
+
+  <!-- CARDS -->
+  <div class="section">
+    <p class="eyebrow">Cards — hover for lift + shimmer</p>
+    <div class="cards">
+      <div class="card"><h4 class="demo">Research Brief</h4><p style="font-size:.9rem;">White card on cream, steel border, navy-tinted shadow.</p><a href="#">Read more →</a></div>
+      <div class="card"><h4 class="demo">The Record</h4><p style="font-size:.9rem;">Hover: it lifts, the steel shadow blooms, light sweeps across.</p><a href="#">Read more →</a></div>
+      <div class="card"><h4 class="demo">In the News</h4><p style="font-size:.9rem;">Playful motion over a serious palette.</p><a href="#">Read more →</a></div>
+    </div>
+  </div>
+
+  <!-- BUTTONS -->
+  <div class="section">
+    <p class="eyebrow">Buttons — hover for bounce</p>
+    <div class="row">
+      <a href="#" class="btn btn-primary">Donate</a>
+      <a href="#" class="btn btn-accent">Take Action</a>
+      <a href="#" class="btn btn-ghost">Learn More</a>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
